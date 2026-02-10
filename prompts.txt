@@ -1,0 +1,81 @@
+═══════════════════════════════════════════════════════════════
+  COPY-PASTE PROMPTS FOR CLAUDE — Stress Test File Generation
+  Replace [PROBLEM STATEMENT] with the actual problem text.
+═══════════════════════════════════════════════════════════════
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROMPT 1: Generate both brute.cpp and gen.cpp together
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+I'm stress-testing a competitive programming solution. Given the problem below, generate two C++ files:
+
+1. **brute.cpp** — A simple, obviously correct brute-force solution (O(n^2), O(n^3), etc. is fine). It must read from stdin and write to stdout. Use `#include <bits/stdc++.h>` and fast I/O.
+
+2. **gen.cpp** — A random test case generator. It takes a seed as a command-line argument (`./gen <seed>`). Use the mt19937 RNG seeded from argv[1]. Keep input sizes SMALL (n ≤ 10-15) so the brute force runs fast. Print the test case to stdout matching the problem's input format exactly.
+
+Problem:
+[PROBLEM STATEMENT]
+
+Important:
+- The input/output format must match the problem EXACTLY.
+- brute.cpp must handle all edge cases correctly (it's the ground truth).
+- gen.cpp must only generate VALID inputs within the problem's constraints (but small).
+- Use simple, clean code. No need for comments or fancy formatting.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROMPT 2: Generate only gen.cpp (when you already have brute.cpp)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+I need a random test case generator (gen.cpp) for stress testing this competitive programming problem. The generator must:
+
+- Take a seed as argv[1] and use `mt19937 rng(seed)` for reproducibility.
+- Print a valid test case to stdout matching the problem's input format.
+- Keep sizes SMALL: n,m ≤ 10-15 so brute force finishes instantly.
+- Cover edge cases: minimum values, negative numbers, duplicates, single-element inputs, etc.
+- Use `#include <bits/stdc++.h>`.
+
+Problem:
+[PROBLEM STATEMENT]
+
+Only give me the gen.cpp code, nothing else.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROMPT 3: Generate only brute.cpp (when you already have gen.cpp)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+I need a brute-force solution (brute.cpp) for stress testing against my optimized solution. Requirements:
+
+- Must be OBVIOUSLY CORRECT — prioritize simplicity over speed.
+- O(n^2), O(n^3), O(2^n) is perfectly fine since inputs will be small.
+- Read from stdin, write to stdout. Match the problem's I/O format exactly.
+- Use `#include <bits/stdc++.h>` and `ios::sync_with_stdio(false); cin.tie(nullptr);`.
+- Handle edge cases: empty arrays, single elements, all same values, etc.
+
+Problem:
+[PROBLEM STATEMENT]
+
+Only give me the brute.cpp code, nothing else.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROMPT 4: Generate all three (sol.cpp + brute.cpp + gen.cpp)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+I'm setting up a stress test for a competitive programming problem. Generate three C++ files:
+
+1. **sol.cpp** — An efficient, optimized solution with the best time complexity you can achieve.
+2. **brute.cpp** — A simple brute-force solution that is obviously correct (speed doesn't matter).
+3. **gen.cpp** — A random test generator that takes a seed via argv[1], uses mt19937, and prints a valid test case to stdout. Keep n ≤ 10-15 for stress testing.
+
+All files must:
+- Use `#include <bits/stdc++.h>` and fast I/O
+- Read from stdin, write to stdout
+- Match the problem's I/O format exactly
+
+Problem:
+[PROBLEM STATEMENT]
+
+Give me all three files clearly separated.
